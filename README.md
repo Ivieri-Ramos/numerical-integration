@@ -34,3 +34,51 @@ and integrating from discrete experimental data.
 - **uv:** An extremely fast Python package and project manager, 
 used to seamlessly handle dependencies and manage the virtual 
 environment (`.venv`), avoiding global package conflicts.
+- **pytest**: A Python framework used to test project functions and 
+assert if they are giving expected results.
+- **Typer**: A CLI programming library that offers simple
+configurations to terminal commands.
+- **SymPy**: A Python library for symbolic mathematics, used as the core 
+engine for analytical integration and algebraic evaluations.
+
+## ⚙️ How to install the requirements
+
+If you have **uv** installed, just type in your terminal:
+```bash
+uv sync
+```
+Otherwise, use the standard pip installer:
+```bash
+pip install -r requirements.txt
+```
+
+## 🚀 How to use
+
+To interact with the program via the terminal, use the `main.py` entry point. The general syntax is:
+
+```bash
+python main.py [EXPRESSION_TYPE] [OPTIONS]
+```
+
+### Arguments & Options
+
+* **`EXPRESSION_TYPE`**: Choose between:
+  * `original`: If you want the program to find the primitive for you.
+  * `primitive`: If you are providing the already integrated primitive function.
+* **`--func` / `-f`**: The mathematical function itself (e.g., `x**2`).
+* **`--bottom-limit` / `-a`**: The bottom limit of the defined integral.
+* **`--top-limit` / `-b`**: The top limit of the defined integral.
+
+### 📌 Examples
+
+**Using the original function:**
+```bash
+python main.py original -f x**2 -a 0 -b 1
+# Will print in the terminal: Result of the integral: 1/3
+```
+
+**Using the primitive function:**
+```bash
+python main.py primitive -f x**3/3 -a 0 -b 1
+# Will print in the terminal: Result of the integral: 1/3
+```
